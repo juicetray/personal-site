@@ -1,106 +1,541 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="color-scheme" content="light dark" />
-    <title>Homelab - Justice Anderson</title>
-    <meta name="description" content="Proxmox Homelab by Justice Anderson" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+
+    <title>Homelab | Justice Anderson</title>
+
+    <meta
+      name="description"
+      content="Documentation of my personal homelab, covering virtualization, enterprise IT, networking, cloud identity, and self-hosted services."
+    />
+
+    <link rel="icon" href="/assets/memoji.ico" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+
     <link rel="stylesheet" href="../styles.css" />
   </head>
-  <body>
-    <main class="container">
-      <header class="main-header"><h1>Proxmox Homelab</h1></header>
 
-      <section class="projects">
+  <body class="docs-page">
 
-        <article class="log-entry">
-          <h3>Initial Setup <span class="log-date">March 2025</span></h3>
-            <ul>
-              <li>Installed <strong>Proxmox VE</strong> on a Beelink mini PC to kick off a lightweight homelab.</li>
-              <li>Configured Wi-Fi manually using <code>wpa_supplicant</code> on Ubuntu Server 24.04 LTS.</li>
-              <li>The goal was to self-host a handful of useful tools and services for daily use and learning.</li>
-            </ul>
-        </article>
+    <!-- Main Navigation -->
+    <header class="docs-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li>
+            <a href="/pages/homelab.html" aria-current="page">
+              Homelab
+            </a>
+          </li>
+          <li><a href="/pages/projects.html">Projects</a></li>
+          <li><a href="/pages/about.html">About</a></li>
+          <li><a href="/pages/about-career.html">Career</a></li>
+        </ul>
+      </nav>
+    </header>
 
-        <article class="log-entry">
-          <h3>AdGuard Home Setup <span class="log-date">March 2025</span></h3>
-            <ul>
-              <li>Deployed <strong>AdGuard Home</strong> in an LXC container to handle network-wide ad and tracker blocking.</li>
-              <li>Configured DNS redirection at the router level so all devices use AdGuard as their primary resolver.</li>
-              <li>Basic statistics and filtering rules help keep the home network a little quieter and faster.</li>
-            </ul>
-        </article>
+    <div class="docs-layout">
 
-        <article class="log-entry">
-          <h3>Discord Bot Container <span class="log-date">April 2025</span></h3>
-            <ul>
-              <li>Created a dedicated LXC container to run a custom Discord bot 24/7.</li>
-              <li>Installed <strong>Node.js v20</strong> via <code>nvm</code> and cloned the bot's repo from GitHub.</li>
-              <li>Used <code>.env</code> to manage API keys and secrets, then launched the bot with <code>pm2</code>.</li>
-              <li>The bot serves simple commands like <code>/randomplayer</code> and is monitored for uptime and logs.</li>
-            </ul>
-        </article>
+      <!-- Documentation Sidebar -->
+      <aside class="docs-sidebar">
+        <details class="docs-menu" open>
+          <summary>Documentation</summary>
 
-        <article class="log-entry">
-          <h3>Nextcloud LXC Setup <span class="log-date">April 2025</span></h3>
-            <ul>
-              <li>Installed <strong>Nextcloud</strong> in its own container to create a personal cloud file system.</li>
-              <li>Mounted external storage for photo and document syncing across devices.</li>
-              <li>Enabled WebDAV and tested uploads/downloads from desktop and mobile apps.</li>
-            </ul>
-        </article>
+          <nav aria-label="Homelab documentation">
 
-        <article class="log-entry">
-          <h3>Jellyfin VM Deployment <span class="log-date">August 2025</span></h3>
-            <ul>
-              <li>Set up a new VM running Ubuntu Server and installed <strong>Jellyfin</strong> for local media streaming.</li>
-              <li>Mounted an existing TV show directory containing downloaded content like <code>Home Movies</code>.</li>
-              <li>Configured Tailscale for private, secure remote access to the Jellyfin web UI on mobile.</li>
-              <li>Added the library via the GUI and verified media playback on LAN and phone.</li>
-            </ul>
-        </article>
+            <div class="docs-nav-group">
+              <h2>Getting started</h2>
+              <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#hardware">Hardware</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+              </ul>
+            </div>
 
-        <article class="log-entry">
-          <h3>Active Directory Lab Environment <span class="log-date">December 2025</span></h3>
-            <ul>
-              <li>Provisioned a Windows Server VM to practice <strong>Active Directory</strong> concepts in a controlled lab environment.</li>
-              <li>Configured a basic domain setup to explore users, groups, authentication flow, and Windows network management.</li>
-              <li>Used the lab to reinforce IT fundamentals like DNS dependencies, domain-joined clients, and admin workflows.</li>
-            </ul>
-          <p class="learn-more">
-            <a href="active-directory-lab.html">Learn more →</a>
+            <div class="docs-nav-group">
+              <h2>Infrastructure</h2>
+              <ul>
+                <li><a href="#proxmox">Proxmox VE</a></li>
+                <li><a href="#storage">Storage</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Enterprise IT</h2>
+              <ul>
+                <li><a href="/pages/active-directory-lab.html">
+    Active Directory
+  </a></li>
+                <li><a href="#group-policy">Group Policy</a></li>
+                <li><a href="#printers">Printer Deployment</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+  <h2>Service Desk</h2>
+  <ul>
+    <li>
+      <a href="/pages/jira-lab.html">Jira Service Management</a>
+    </li>
+    <li><a href="#osticket">osTicket</a></li>
+  </ul>
+</div>
+
+ <div class="docs-nav-group">
+  <h2>Cloud Identity</h2>
+  <ul>
+    <li>
+      <a href="/pages/entra-id-lab.html">Microsoft Entra ID</a>
+    </li>
+    <li>
+      <a href="/pages/entra-id-lab.html#rbac">RBAC</a>
+    </li>
+  </ul>
+</div>
+
+            <div class="docs-nav-group">
+              <h2>Networking</h2>
+              <ul>
+                <li><a href="#adguard">AdGuard Home</a></li>
+                <li><a href="#cloudflare">Cloudflare</a></li>
+                <li><a href="#tailscale">Tailscale</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Self-Hosting</h2>
+              <ul>
+                <li><a href="#nextcloud">Nextcloud</a></li>
+                <li><a href="#jellyfin">Jellyfin</a></li>
+                <li><a href="#navidrome">Navidrome</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Lab Journal</h2>
+              <ul>
+                <li>
+                  <a href="/pages/homelab-archive.html">
+                    Project Archive
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+          </nav>
+        </details>
+      </aside>
+
+      <!-- Main Documentation Content -->
+      <main class="docs-content">
+
+        <div class="docs-breadcrumb">
+          <a href="/">Home</a> / Homelab / Overview
+        </div>
+
+        <header id="overview" class="docs-intro">
+          <h1>My Homelab</h1>
+
+          <p class="docs-meta">
+            Established March 2025 · Ongoing project
           </p>
-        </article>
 
-        <article class="log-entry">
-          <h3>Printer Deployment & Troubleshooting Lab <span class="log-date">December 2025</span></h3>
-            <ul>
-              <li>Simulated printer deployment by installing and sharing a printer in Windows, then connecting from another device.</li>
-              <li>Practiced troubleshooting issues such as failed test prints, driver or port mismatches, and sharing permissions.</li>
-              <li>Documented a repeatable workflow for printer setup and diagnosis aligned with A+ and entry-level IT scenarios.</li>
-            </ul>
-          <p class="learn-more">
-            <a href="printer-lab.html">Learn more →</a>
+          <p>
+            I started my homelab as a way to gain hands-on experience
+            with Linux, virtualization, networking, and self-hosted
+            applications. Over time, it has evolved into a simulated
+            enterprise IT environment.
           </p>
-        </article>
 
+          <p>
+            I use this environment to experiment with different
+            technologies, practice technical support workflows,
+            troubleshoot infrastructure issues, and develop my
+            understanding of systems administration.
+          </p>
 
+          <p>
+            This section documents my infrastructure, configurations,
+            projects, and the lessons I've learned along the way.
+          </p>
+        </header>
 
-        <p class="sub-header-text">
-          Back to <a href="../index.html">home</a> or <a href="projects.html">all projects</a>.
-        </p>
-      </section>
+        <!-- Hardware -->
+        <section id="hardware">
+          <h2>Hardware</h2>
 
-      <footer>
-        <p class="footer-links">
-          <a href="https://github.com/jdanderson01" target="_blank" rel="noopener">GitHub</a> |
-          <a href="https://www.behance.net/juicetray" target="_blank" rel="noopener">Behance</a> |
-          <a href="/pages/about-career.html">About My Work</a>
-        </p>
-      </footer>
-    </main>
+          <div class="docs-table-wrapper">
+            <table class="hardware-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Host</th>
+                  <td>Beelink SER5 Mini PC</td>
+                </tr>
+                <tr>
+                  <th scope="row">Processor</th>
+                  <td>AMD Ryzen 5 5500U</td>
+                </tr>
+                <tr>
+                  <th scope="row">CPU Cores / Threads</th>
+                  <td>6 cores / 12 threads</td>
+                </tr>
+                <tr>
+                  <th scope="row">Memory</th>
+                  <td>32 GB DDR4</td>
+                </tr>
+                <tr>
+                  <th scope="row">Primary Storage</th>
+                  <td>500 GB NVMe SSD</td>
+                </tr>
+                <tr>
+                  <th scope="row">Secondary Storage</th>
+                  <td>2 TB Seagate HDD</td>
+                </tr>
+                <tr>
+                  <th scope="row">Hypervisor</th>
+                  <td>Proxmox VE</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Architecture -->
+        <section id="architecture">
+          <h2>Architecture</h2>
+
+          <p>
+            Proxmox VE serves as the foundation of my homelab,
+            hosting Windows virtual machines and Linux containers.
+            I also use cloud-based services to practice enterprise
+            identity management and IT service management.
+          </p>
+
+          <div class="architecture-diagram">
+            <div class="architecture-node">
+              <strong>Home Network</strong>
+              <small>Router / LAN</small>
+            </div>
+
+            <div class="architecture-connector"></div>
+
+            <div class="architecture-node">
+              <strong>Proxmox VE</strong>
+              <small>Beelink SER5</small>
+            </div>
+
+            <div class="architecture-connector"></div>
+
+            <div class="architecture-grid">
+              <div class="architecture-node">
+                <strong>Windows Server</strong>
+                <small>Active Directory / DNS</small>
+              </div>
+
+              <div class="architecture-node">
+                <strong>Windows Client</strong>
+                <small>Domain-joined workstation</small>
+              </div>
+
+              <div class="architecture-node">
+                <strong>Linux Containers</strong>
+                <small>Docker / Self-hosted services</small>
+              </div>
+            </div>
+
+            <p class="architecture-label">
+              Independent cloud services
+            </p>
+
+            <div class="architecture-grid cloud-grid">
+              <div class="architecture-node cloud-node">
+                <strong>Microsoft Entra ID</strong>
+                <small>Cloud identity management</small>
+              </div>
+
+              <div class="architecture-node cloud-node">
+                <strong>Jira Service Management</strong>
+                <small>IT service desk</small>
+              </div>
+            </div>
+          </div>
+
+          <p class="docs-caption">
+            Simplified overview of my homelab infrastructure.
+            Local Active Directory and Microsoft Entra ID operate
+            independently.
+          </p>
+        </section>
+
+        <!-- Infrastructure -->
+        <section id="infrastructure">
+          <h2>Infrastructure</h2>
+
+          <div class="docs-project" id="proxmox">
+            <h3>Proxmox VE</h3>
+            <p>
+              Deployment and administration of virtual machines
+              and Linux containers, resource allocation, network
+              bridges, and service management.
+            </p>
+            <p class="docs-tags">
+              Proxmox · Virtualization · KVM · LXC · Linux
+            </p>
+          </div>
+
+          <div class="docs-project" id="storage">
+            <h3>Storage Management</h3>
+            <p>
+              Expanded the homelab with a secondary 2 TB hard drive,
+              configured an ext4 filesystem, persistent mounting,
+              and storage access for self-hosted services.
+            </p>
+            <p class="docs-tags">
+              ext4 · fstab · Mount Points · Linux Permissions
+            </p>
+          </div>
+        </section>
+
+        <!-- Enterprise IT -->
+        <section id="enterprise-it">
+          <h2>Enterprise IT</h2>
+
+          <div class="docs-project" id="active-directory">
+            <h3>Active Directory</h3>
+            <p>
+              Built a Windows Server domain environment with
+              organizational units, departmental security groups,
+              employee accounts, and a domain-joined Windows
+              workstation.
+            </p>
+            <p>
+              Practiced employee onboarding, password resets,
+              account unlocks, group membership management,
+              and shared folder access.
+            </p>
+            <p class="docs-tags">
+              Windows Server · AD DS · DNS · PowerShell
+            </p>
+          </div>
+
+          <div class="docs-project" id="group-policy">
+            <h3>Group Policy</h3>
+            <p>
+              Configured and tested Group Policy Objects for
+              network drive mappings and account lockout policies.
+              Investigated issues involving security group
+              membership and shared folder permissions.
+            </p>
+            <p class="docs-tags">
+              GPO · SMB · NTFS Permissions · Windows
+            </p>
+          </div>
+
+          <div class="docs-project" id="printers">
+            <h3>Printer Deployment &amp; Troubleshooting</h3>
+            <p>
+              Documented printer deployment and troubleshooting
+              exercises within the Windows lab environment.
+            </p>
+            <p class="docs-tags">
+              Windows · Print Services · Troubleshooting
+            </p>
+          </div>
+        </section>
+
+        <!-- IT Service Management -->
+        <section id="service-desk">
+          <h2>IT Service Management</h2>
+
+          <div class="docs-project" id="jira">
+            <h3>Jira Service Management</h3>
+            <p>
+              Configured a cloud-based IT service desk with
+              custom request types, customer-facing forms,
+              request categories, and ticket queues.
+            </p>
+            <p>
+              Simulated employee onboarding, password reset
+              requests, account access issues, and ticket
+              resolution workflows.
+            </p>
+            <p class="docs-tags">
+              Jira · ITSM · Ticketing · Service Requests
+            </p>
+          </div>
+
+          <div class="docs-project" id="osticket">
+            <h3>osTicket</h3>
+            <p>
+              Deployed a self-hosted ticketing system using Docker
+              and MariaDB. Configured departments, help topics,
+              agent accounts, and support workflows.
+            </p>
+            <p class="docs-tags">
+              Docker · MariaDB · PHP · Ticketing
+            </p>
+          </div>
+        </section>
+
+        <!-- Cloud Identity -->
+        <section id="cloud-identity">
+          <h2>Identity &amp; Access Management</h2>
+
+          <div class="docs-project" id="entra">
+            <h3>Microsoft Entra ID</h3>
+            <p>
+              Configured a cloud identity environment using
+              Microsoft Entra ID Free. Created employee accounts,
+              departmental security groups, and tested cloud
+              authentication and password administration.
+            </p>
+            <p class="docs-tags">
+              Microsoft Entra ID · IAM · Cloud Identity
+            </p>
+          </div>
+
+          <div class="docs-project" id="rbac">
+            <h3>Role-Based Access Control</h3>
+            <p>
+              Configured a dedicated Helpdesk Administrator
+              account to practice delegated identity management
+              without relying on Global Administrator privileges.
+            </p>
+            <p>
+              Successfully performed a delegated employee password
+              reset and verified that account access was restored.
+            </p>
+            <p class="docs-tags">
+              RBAC · Least Privilege · Delegated Administration
+            </p>
+          </div>
+        </section>
+
+        <!-- Networking -->
+        <section id="networking">
+          <h2>Networking</h2>
+
+          <div class="docs-project" id="adguard">
+            <h3>AdGuard Home</h3>
+            <p>
+              Deployed a network-level DNS filtering service
+              to block advertisements and tracking domains.
+              Practiced DNS configuration, query testing,
+              and resolution troubleshooting.
+            </p>
+            <p class="docs-tags">
+              DNS · Network Filtering · Linux
+            </p>
+          </div>
+
+          <div class="docs-project" id="cloudflare">
+            <h3>Cloudflare Tunnels</h3>
+            <p>
+              Configured tunnels to provide external access to
+              self-hosted applications without directly exposing
+              their service ports through router port forwarding.
+            </p>
+            <p>
+              Troubleshot DNS records, HTTPS configuration,
+              redirect loops, and reverse proxy errors.
+            </p>
+            <p class="docs-tags">
+              Cloudflare · DNS · HTTPS · SSL/TLS
+            </p>
+          </div>
+
+          <div class="docs-project" id="tailscale">
+            <h3>Tailscale</h3>
+            <p>
+              Configured private remote access to homelab services
+              using a mesh VPN.
+            </p>
+            <p class="docs-tags">
+              Tailscale · WireGuard · Remote Access
+            </p>
+          </div>
+        </section>
+
+        <!-- Self-Hosting -->
+        <section id="self-hosting">
+          <h2>Self-Hosted Services</h2>
+
+          <div class="docs-project" id="nextcloud">
+            <h3>Nextcloud</h3>
+            <p>
+              Deployed a personal cloud storage platform and
+              configured user accounts, encryption, email
+              notifications, and external access.
+            </p>
+            <p class="docs-tags">
+              Nextcloud · Apache · MariaDB · Linux
+            </p>
+          </div>
+
+          <div class="docs-project" id="jellyfin">
+            <h3>Jellyfin</h3>
+            <p>
+              Deployed a self-hosted media server for managing
+              and streaming a personal media library.
+            </p>
+            <p class="docs-tags">
+              Jellyfin · LXC · Media Server
+            </p>
+          </div>
+
+          <div class="docs-project" id="navidrome">
+            <h3>Navidrome</h3>
+            <p>
+              Configured a self-hosted music streaming server
+              with external music storage, container bind mounts,
+              and remote access.
+            </p>
+            <p class="docs-tags">
+              Navidrome · LXC · Linux · Storage
+            </p>
+          </div>
+        </section>
+
+        <!-- Project Archive -->
+        <section id="journal">
+          <h2>Lab Journal</h2>
+
+          <p>
+            My original homelab timeline contains earlier
+            projects, screenshots, and documentation of how
+            the environment has developed over time.
+          </p>
+
+          <a href="/pages/homelab-archive.html">
+            View the original project archive →
+          </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="docs-footer">
+          <p>© 2026 Justice Anderson</p>
+
+          <div class="docs-socials">
+            <a href="https://github.com/juicetray">
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/andersonjd01/">
+              LinkedIn
+            </a>
+            <a href="/">Back to home</a>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+
   </body>
 </html>

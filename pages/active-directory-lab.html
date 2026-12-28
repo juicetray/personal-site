@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Active Directory Lab | Justice Anderson</title>
+
+    <meta
+      name="description"
+      content="Active Directory homelab covering Windows domain administration, employee provisioning, Group Policy, and IT support workflows."
+    />
+
+    <link rel="icon" href="/assets/memoji.ico" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+
+  <body class="docs-page">
+
+    <header class="docs-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/pages/homelab.html">Homelab</a></li>
+          <li><a href="/pages/projects.html">Projects</a></li>
+          <li><a href="/pages/about.html">About</a></li>
+          <li><a href="/pages/about-career.html">Career</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="docs-layout">
+
+      <!-- Documentation Sidebar -->
+      <aside class="docs-sidebar">
+        <details class="docs-menu" open>
+          <summary>Documentation</summary>
+
+          <nav aria-label="Active Directory documentation">
+
+            <div class="docs-nav-group">
+              <h2>Homelab</h2>
+              <ul>
+                <li>
+                  <a href="/pages/homelab.html">Homelab Overview</a>
+                </li>
+                <li>
+                  <a href="/pages/entra-id-lab.html">Microsoft Entra ID</a>
+                </li>
+                <li>
+                  <a href="/pages/jira-lab.html">Jira Service Management</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Lab Configuration</h2>
+              <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#environment">Lab Environment</a></li>
+                <li><a href="#domain">Domain Configuration</a></li>
+                <li><a href="#users">Users and Groups</a></li>
+                <li><a href="#group-policy">Group Policy</a></li>
+                <li><a href="#file-shares">File Shares</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>IT Support Exercises</h2>
+              <ul>
+                <li><a href="#password-reset">Password Reset</a></li>
+                <li><a href="#account-unlock">Account Unlock</a></li>
+                <li><a href="#onboarding">Employee Onboarding</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Additional Information</h2>
+              <ul>
+                <li><a href="#skills">Skills Developed</a></li>
+                <li><a href="#related-projects">Related Projects</a></li>
+              </ul>
+            </div>
+
+          </nav>
+        </details>
+      </aside>
+
+      <main class="docs-content">
+
+        <div class="docs-breadcrumb">
+          <a href="/">Home</a> /
+          <a href="/pages/homelab.html">Homelab</a> /
+          Active Directory
+        </div>
+
+        <!-- Overview -->
+        <header id="overview" class="docs-intro">
+          <h1>Active Directory Lab</h1>
+
+          <p class="docs-meta">
+            Ongoing project · Enterprise IT Administration
+          </p>
+
+          <p class="docs-tags">
+            Windows Server · Active Directory · PowerShell ·
+            Group Policy · DNS · IT Support
+          </p>
+
+          <p>
+            I built a virtual Windows domain environment using Proxmox
+            to develop practical experience with Active Directory
+            administration and common enterprise IT support tasks.
+            The environment includes a Windows Server domain controller,
+            a domain-joined Windows workstation, departmental security
+            groups, Group Policy, and shared network resources.
+          </p>
+
+          <p>
+            I use this environment alongside Jira Service Management
+            and osTicket to simulate employee provisioning, password
+            resets, account unlocks, resource access troubleshooting,
+            and technical support documentation.
+          </p>
+        </header>
+
+        <!-- Lab Environment -->
+        <section id="environment">
+          <h2>Lab Environment</h2>
+
+          <div class="docs-table-wrapper">
+            <table class="hardware-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Hypervisor</th>
+                  <td>Proxmox VE</td>
+                </tr>
+                <tr>
+                  <th scope="row">Domain Controller</th>
+                  <td>Windows Server (DC01)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Client Workstation</th>
+                  <td>Windows 10</td>
+                </tr>
+                <tr>
+                  <th scope="row">Directory Services</th>
+                  <td>Active Directory Domain Services</td>
+                </tr>
+                <tr>
+                  <th scope="row">Network Services</th>
+                  <td>DNS and SMB file sharing</td>
+                </tr>
+                <tr>
+                  <th scope="row">Administration</th>
+                  <td>PowerShell, ADUC, Group Policy Management</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ticketing</th>
+                  <td>Jira Service Management and osTicket</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Domain Configuration -->
+        <section id="domain">
+          <h2>Domain Configuration</h2>
+
+          <p>
+            I deployed Windows Server as a virtual machine in Proxmox,
+            installed Active Directory Domain Services (AD DS), and
+            promoted the server to a domain controller. I configured
+            DNS and joined a separate Windows 10 virtual machine to
+            the domain.
+          </p>
+
+          <div class="architecture-diagram">
+
+            <div class="architecture-node">
+              <strong>Proxmox VE</strong>
+              <small>Virtualization host</small>
+            </div>
+
+            <div class="architecture-connector"></div>
+
+            <div class="architecture-grid cloud-grid">
+
+              <div class="architecture-node">
+                <strong>Windows Server</strong>
+                <small>Domain Controller</small>
+                <small>Active Directory / DNS / SMB</small>
+              </div>
+
+              <div class="architecture-node">
+                <strong>Windows 10</strong>
+                <small>Domain-joined workstation</small>
+                <small>Employee authentication</small>
+              </div>
+
+            </div>
+          </div>
+
+          <p>
+            I verified the configuration by successfully signing in
+            to the Windows workstation using a domain user account.
+          </p>
+        </section>
+
+        <!-- Users and Groups -->
+        <section id="users">
+          <h2>Users, Organizational Units, and Security Groups</h2>
+
+          <p>
+            I organized the directory to represent a simulated
+            enterprise environment with multiple departments.
+            Employee accounts were placed into organizational
+            units (OUs) and assigned departmental security groups.
+          </p>
+
+          <pre><code>Active Directory
+├── Lab-Users
+│   ├── Accounting
+│   ├── HR
+│   ├── IT
+│   ├── Marketing
+│   └── Sales
+└── Lab-Groups
+    ├── Accounting Users
+    ├── HR Users
+    ├── IT Users
+    ├── Marketing Users
+    └── Sales Users</code></pre>
+
+          <p>
+            I also used PowerShell and CSV-based employee data
+            to practice bulk account creation and directory
+            administration, reducing the need to provision
+            each simulated employee manually.
+          </p>
+        </section>
+
+        <!-- Group Policy -->
+        <section id="group-policy">
+          <h2>Group Policy</h2>
+
+          <p>
+            I configured Group Policy Objects (GPOs) to centrally
+            manage workstation settings and employee access
+            within the domain.
+          </p>
+
+          <ul>
+            <li>Configured account lockout policies.</li>
+            <li>Tested automatic network drive mappings.</li>
+            <li>Practiced applying policies to domain users.</li>
+            <li>Investigated policy application and access issues.</li>
+          </ul>
+
+          <p>
+            I used Windows command-line utilities to refresh
+            Group Policy and troubleshoot policy application
+            on the domain-joined workstation.
+          </p>
+
+          <pre><code>gpupdate /force
+gpresult /r</code></pre>
+        </section>
+
+        <!-- File Shares -->
+        <section id="file-shares">
+          <h2>Network File Shares and Permissions</h2>
+
+          <p>
+            I configured Server Message Block (SMB) file shares
+            on Windows Server and used departmental security
+            groups to manage access to shared resources.
+          </p>
+
+          <p>
+            I tested access using standard domain accounts,
+            including an Accounting employee, and verified
+            the ability to create, modify, and delete files
+            within the authorized departmental share.
+          </p>
+
+          <p>
+            This exercise also involved troubleshooting network
+            drive mappings, share permissions, and access-denied
+            errors from the Windows client.
+          </p>
+        </section>
+
+        <!-- Password Reset -->
+        <section id="password-reset">
+          <h2>IT Support Exercise: Password Reset</h2>
+
+          <div class="docs-callout">
+            <strong>Scenario</strong>
+            <p>
+              A simulated employee has forgotten their Windows
+              domain password and requires assistance restoring access.
+            </p>
+          </div>
+
+          <p>
+            I located the employee account using Active Directory
+            Users and Computers (ADUC), performed an administrative
+            password reset, and configured the account to require
+            a password change at the next sign-in.
+          </p>
+
+          <p>
+            I verified the resolution by authenticating from
+            the domain-joined Windows workstation and confirming
+            that the employee could regain access.
+          </p>
+        </section>
+
+        <!-- Account Unlock -->
+        <section id="account-unlock">
+          <h2>IT Support Exercise: Account Unlock</h2>
+
+          <p>
+            I configured an account lockout policy and simulated
+            an employee exceeding the permitted number of failed
+            authentication attempts.
+          </p>
+
+          <div class="docs-table-wrapper">
+            <table class="hardware-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Lockout Threshold</th>
+                  <td>5 failed attempts</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lockout Duration</th>
+                  <td>15 minutes</td>
+                </tr>
+                <tr>
+                  <th scope="row">Reset Counter After</th>
+                  <td>15 minutes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            After confirming that the employee account was locked,
+            I performed an administrative account unlock and
+            successfully authenticated using the affected account
+            from the Windows workstation.
+          </p>
+        </section>
+
+        <!-- Employee Onboarding -->
+        <section id="onboarding">
+          <h2>IT Support Exercise: Employee Onboarding</h2>
+
+          <div class="docs-callout">
+            <strong>Scenario</strong>
+            <p>
+              Sarah Mitchell is joining the Accounting department
+              and requires a domain account and access to
+              departmental resources.
+            </p>
+          </div>
+
+          <p>
+            I processed a simulated onboarding request through
+            Jira Service Management and performed the necessary
+            provisioning tasks within Active Directory.
+          </p>
+
+          <ol>
+            <li>Review the employee onboarding request.</li>
+            <li>Create the employee's domain account.</li>
+            <li>Assign the account to the Accounting OU.</li>
+            <li>Add the employee to the Accounting security group.</li>
+            <li>Configure a temporary password and require a password change.</li>
+            <li>Verify successful domain authentication.</li>
+            <li>Test departmental file share access and permissions.</li>
+            <li>Document the completed tasks and resolve the Jira request.</li>
+          </ol>
+
+          <p>
+            <strong>Outcome:</strong> The employee was successfully
+            provisioned, authenticated from the Windows workstation,
+            and granted the required departmental resource access.
+            File creation, modification, and deletion were verified.
+          </p>
+
+          <p>
+            <a href="/pages/jira-lab.html#onboarding">
+              View the Jira onboarding workflow &rarr;
+            </a>
+          </p>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting">
+          <h2>Troubleshooting</h2>
+
+          <h3>Domain Join and DNS</h3>
+
+          <p>
+            The Windows client initially experienced problems
+            joining the domain. I identified the client's DNS
+            configuration as the issue, configured it to use
+            the domain controller for DNS resolution, and
+            successfully completed the domain join.
+          </p>
+
+          <h3>Network Drive Mapping and Permissions</h3>
+
+          <p>
+            I investigated missing mapped drives and access-denied
+            errors by reviewing Group Policy configuration, security
+            group membership, and file share permissions. I later
+            verified authorized departmental share access during
+            the employee onboarding exercise.
+          </p>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+          <h2>Skills Developed</h2>
+
+          <div class="docs-skills-grid">
+            <div>
+              <h3>Systems Administration</h3>
+              <ul>
+                <li>Windows Server and Active Directory</li>
+                <li>DNS and domain configuration</li>
+                <li>PowerShell administration</li>
+                <li>Group Policy management</li>
+                <li>SMB file sharing and permissions</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3>IT Support</h3>
+              <ul>
+                <li>Employee account provisioning</li>
+                <li>Password resets and account unlocks</li>
+                <li>Authentication troubleshooting</li>
+                <li>Network resource access troubleshooting</li>
+                <li>Ticket documentation and resolution</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Related Projects -->
+        <section id="related-projects">
+          <h2>Related Projects</h2>
+
+          <div class="docs-project">
+            <h3>
+              <a href="/pages/entra-id-lab.html">
+                Microsoft Entra ID Lab
+              </a>
+            </h3>
+            <p>
+              Cloud identity administration, delegated password
+              resets, security groups, and multifactor authentication.
+            </p>
+          </div>
+
+          <div class="docs-project">
+            <h3>
+              <a href="/pages/jira-lab.html">
+                Jira Service Management Lab
+              </a>
+            </h3>
+            <p>
+              Employee support requests, service desk configuration,
+              onboarding workflows, and incident resolution.
+            </p>
+          </div>
+
+          <p>
+            <a href="/pages/homelab.html">
+              &larr; Return to Homelab Overview
+            </a>
+          </p>
+        </section>
+
+        <footer class="docs-footer">
+          <p>© 2026 Justice Anderson</p>
+
+          <div class="docs-socials">
+            <a href="https://github.com/juicetray">GitHub</a>
+            <a href="https://www.linkedin.com/in/andersonjd01/">
+              LinkedIn
+            </a>
+            <a href="/pages/homelab.html">Homelab</a>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+
+  </body>
+</html>

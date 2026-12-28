@@ -1,6 +1,8 @@
-html {
-  font-size: 16px;
-}
+/* ========================================
+   Global and Legacy Styles
+   ======================================== */
+
+html { font-size: 16px; }
 
 html, body {
   height: 100%;
@@ -37,9 +39,7 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  text-decoration: underline;
-}
+a:hover { text-decoration: underline; }
 
 .projects {
   position: relative;
@@ -56,18 +56,16 @@ a:hover {
   background: rgba(255, 255, 255, 0.08);
 }
 
-
 .log-entry {
   position: relative;
   padding-left: 0.5rem;
 }
 
-
 .log-entry::before {
   content: "";
   position: absolute;
   left: -1.52rem;
-  top: 1.35rem;   
+  top: 1.35rem;
   width: 0.85rem;
   height: 0.85rem;
   border-radius: 999px;
@@ -86,36 +84,606 @@ a:hover {
   font-size: 0.95rem;
 }
 
-.learn-more a {
-  font-weight: 600;
-}
+.learn-more a { font-weight: 600; }
 
-.narrow-text {
-  max-width: 80%;
-}
+.narrow-text { max-width: 80%; }
 
-.genie-img {
-  height: 1rem;
-  vertical-align: middle;
-  margin-right: 0.5rem;
+.pw-screenshot,
+.landing-screenshot {
+  height: auto;
+  display: block;
+  border-radius: 0.5rem;
 }
 
 .pw-screenshot {
   max-width: 100%;
   width: 400px;
-  height: auto;
-  border-radius: 0.5rem;
-  display: block;
   margin: 1rem auto;
 }
 
 .landing-screenshot {
   width: 100%;
   max-width: 50rem;
-  height: auto;
-  display: block;
   margin: 1.5rem auto;
   border: 1px solid #ccc;
-  border-radius: 0.5rem;
 }
 
+/* ========================================
+   Shared Navigation
+   ======================================== */
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav li {
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: var(--pico-muted-color);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover { color: var(--pico-primary); }
+
+.site-nav a[aria-current="page"] {
+  color: var(--pico-color);
+  font-weight: 600;
+}
+
+/* ========================================
+   Homepage
+   ======================================== */
+
+.homepage {
+  max-width: 820px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+/* Navigation */
+.homepage .site-nav {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+/* Introduction */
+.homepage .home-intro { padding: 3.5rem 0 2.5rem; }
+
+.homepage .home-intro h1 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.homepage .home-tagline {
+  font-size: 0.95rem;
+  color: var(--pico-muted-color);
+  margin-bottom: 2rem;
+}
+
+.homepage p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* Social links */
+.homepage .home-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.homepage .home-intro .home-socials { margin-top: 1.5rem; }
+
+/* Sections */
+.homepage .home-section {
+  border-top: 1px solid var(--pico-muted-border-color);
+  padding: 2rem 0;
+  margin-bottom: 0;
+}
+
+.homepage .home-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+
+.homepage .home-section h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Featured project */
+.homepage .featured-project {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--pico-primary);
+}
+
+.homepage .tech-stack {
+  color: var(--pico-muted-color);
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+/* Recent lab entries */
+.homepage .lab-entries { margin-bottom: 1.5rem; }
+
+.homepage .lab-entry {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.homepage .lab-entry:first-child { padding-top: 0; }
+
+.homepage .lab-entry:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.homepage .lab-entry-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.homepage .lab-entry-heading time {
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+  white-space: nowrap;
+}
+
+.homepage .lab-entry p {
+  color: var(--pico-muted-color);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* Footer */
+.homepage .home-footer {
+  border-top: 1px solid var(--pico-muted-border-color);
+  padding-top: 1.5rem;
+}
+
+.homepage .home-footer p,
+.docs-page .docs-footer p {
+  color: var(--pico-muted-color);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .homepage { padding-inline: 1.25rem; }
+
+  .homepage .site-nav ul { gap: 1rem; }
+
+  .homepage .site-nav a { font-size: 0.85rem; }
+
+  .homepage .home-intro { padding: 2.5rem 0 2rem; }
+
+  .homepage .lab-entry-heading {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .homepage .home-section { padding: 1.5rem 0; }
+
+  .homepage .home-tagline { font-size: 0.85rem; }
+}
+
+/* ========================================
+   Homelab Documentation
+   ======================================== */
+
+.docs-page {
+  --docs-sidebar-width: 240px;
+  --docs-content-width: 820px;
+  --docs-border: var(--pico-muted-border-color);
+}
+
+/* Main Navigation */
+.docs-page .docs-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--pico-background-color);
+  border-bottom: 1px solid var(--docs-border);
+  padding: 0 2rem;
+}
+
+.docs-page .site-nav {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1.25rem 0;
+}
+
+/* Documentation Layout */
+.docs-page .docs-layout {
+  display: grid;
+  grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+/* Sidebar */
+.docs-page .docs-sidebar {
+  position: sticky;
+  top: 80px;
+  align-self: start;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  padding: 2rem 1.5rem 2rem 0;
+  border-right: 1px solid var(--docs-border);
+  scrollbar-width: thin;
+}
+
+.docs-page .docs-menu {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.docs-page .docs-menu > summary { display: none; }
+
+.docs-page .docs-sidebar nav { display: block; }
+
+.docs-page .docs-nav-group { margin-bottom: 1.75rem; }
+
+.docs-page .docs-nav-group h2 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.docs-page .docs-nav-group ul {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+.docs-page .docs-nav-group li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.docs-page .docs-nav-group a {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--pico-muted-color);
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.docs-page .docs-nav-group a:hover {
+  color: var(--pico-color);
+  background: var(--pico-card-sectioning-background-color);
+}
+
+/* Main Content */
+.docs-page .docs-content {
+  width: 100%;
+  max-width: var(--docs-content-width);
+  min-width: 0;
+  padding: 2rem 0 3rem 3rem;
+}
+
+.docs-page .docs-breadcrumb {
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+  margin-bottom: 2rem;
+}
+
+.docs-page .docs-intro { margin-bottom: 2.5rem; }
+
+.docs-page .docs-intro h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  letter-spacing: -0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.docs-page .docs-meta {
+  font-size: 0.85rem;
+  color: var(--pico-muted-color);
+  margin-bottom: 1.75rem;
+}
+
+.docs-page .docs-content p { line-height: 1.8; }
+
+.docs-page .docs-content section {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--docs-border);
+}
+
+.docs-page .docs-content h2 {
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+}
+
+.docs-page .docs-content h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.docs-page [id] { scroll-margin-top: 100px; }
+
+/* Hardware Table */
+.docs-page .docs-table-wrapper { overflow-x: auto; }
+
+.docs-page .hardware-table {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.docs-page .hardware-table th {
+  width: 40%;
+  font-weight: 600;
+}
+
+.docs-page .hardware-table th,
+.docs-page .hardware-table td { padding: 0.85rem; }
+
+/* Architecture Diagram */
+.docs-page .architecture-diagram {
+  padding: 1.5rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 6px;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.docs-page .architecture-node {
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 5px;
+  text-align: center;
+  background: var(--pico-card-background-color);
+}
+
+.docs-page .architecture-node strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.docs-page .architecture-node small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--pico-muted-color);
+  font-size: 0.75rem;
+}
+
+.docs-page .architecture-connector {
+  width: 1px;
+  height: 24px;
+  background: var(--docs-border);
+  margin-inline: auto;
+}
+
+.docs-page .architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.docs-page .cloud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.docs-page .cloud-node { border-style: dashed; }
+
+.docs-page .architecture-label {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--pico-muted-color);
+  margin: 1.5rem 0 0.75rem;
+}
+
+.docs-page .docs-caption {
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+}
+
+/* Documentation Projects */
+.docs-page .docs-project {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--docs-border);
+}
+
+.docs-page .docs-project:first-of-type { padding-top: 0; }
+
+.docs-page .docs-project:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.docs-page .docs-tags {
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+  margin-bottom: 0;
+}
+
+/* Footer */
+.docs-page .docs-footer { padding-top: 0.5rem; }
+
+.docs-page .docs-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+}
+
+/* ========================================
+   Technical Documentation Components
+   ======================================== */
+
+/* Code blocks */
+.docs-page .docs-content pre {
+  padding: 1.25rem;
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.docs-page .docs-content pre code {
+  padding: 0;
+  background: transparent;
+}
+
+/* Additional headings */
+.docs-page .docs-content h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Documentation lists */
+.docs-page .docs-content li {
+  line-height: 1.75;
+  margin-bottom: 0.35rem;
+}
+
+/* Scenario callouts */
+.docs-page .docs-callout {
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  border-left: 3px solid var(--pico-primary);
+  background: var(--pico-card-sectioning-background-color);
+  border-radius: 0 4px 4px 0;
+}
+
+.docs-page .docs-callout strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.docs-page .docs-callout p { margin-bottom: 0; }
+
+/* Skills grid */
+.docs-page .docs-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.docs-page .docs-skills-grid > div {
+  padding: 1rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 6px;
+}
+
+.docs-page .docs-skills-grid h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.docs-page .docs-skills-grid ul {
+  padding-left: 1.25rem;
+  margin-bottom: 0;
+}
+
+.docs-page .docs-skills-grid li { font-size: 0.9rem; }
+
+/* Documentation screenshots */
+.docs-page .lab-screenshot { margin: 1.5rem 0; }
+
+.docs-page .lab-screenshot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--docs-border);
+  border-radius: 6px;
+}
+
+.docs-page .lab-screenshot figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+  text-align: center;
+}
+
+.docs-page .lab-screenshot.mobile img { max-width: min(320px, 100%); }
+
+/* Tablet Layout */
+@media (max-width: 1000px) {
+  .docs-page { --docs-sidebar-width: 210px; }
+
+  .docs-page .docs-content { padding-left: 2rem; }
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+  .docs-page .docs-header {
+    position: static;
+    padding-inline: 1.25rem;
+  }
+
+  .docs-page .site-nav ul { gap: 1rem; }
+
+  .docs-page .site-nav a { font-size: 0.85rem; }
+
+  .docs-page .docs-layout {
+    display: block;
+    padding-inline: 1.25rem;
+  }
+
+  .docs-page .docs-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid var(--docs-border);
+    padding: 1rem 0;
+  }
+
+  .docs-page .docs-menu > summary {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .docs-page .docs-sidebar nav { padding-top: 1.25rem; }
+
+  .docs-page .docs-content { padding: 1.5rem 0 2rem; }
+
+  .docs-page .docs-breadcrumb { margin-bottom: 1.5rem; }
+
+  .docs-page .architecture-grid { grid-template-columns: 1fr; }
+
+  .docs-page .architecture-diagram { padding: 1rem; }
+
+  .docs-page .hardware-table { font-size: 0.85rem; }
+
+  .docs-page [id] { scroll-margin-top: 20px; }
+
+  .docs-page .docs-skills-grid { grid-template-columns: 1fr; }
+
+  .docs-page .docs-content pre {
+    padding: 1rem;
+    font-size: 0.8rem;
+  }
+}
