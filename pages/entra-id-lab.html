@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Microsoft Entra ID Lab | Justice Anderson</title>
+
+    <meta
+      name="description"
+      content="Microsoft Entra ID lab covering cloud identity administration, user provisioning, delegated password resets, and multifactor authentication."
+    />
+
+    <link rel="icon" href="/assets/memoji.ico" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+
+  <body class="docs-page">
+
+    <header class="docs-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/pages/homelab.html">Homelab</a></li>
+          <li><a href="/pages/projects.html">Projects</a></li>
+          <li><a href="/pages/about.html">About</a></li>
+          <li><a href="/pages/about-career.html">Career</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="docs-layout">
+
+      <!-- Documentation Sidebar -->
+      <aside class="docs-sidebar">
+        <details class="docs-menu" open>
+          <summary>Documentation</summary>
+
+          <nav aria-label="Microsoft Entra ID documentation">
+
+            <div class="docs-nav-group">
+              <h2>Homelab</h2>
+              <ul>
+                <li>
+                  <a href="/pages/homelab.html">Homelab Overview</a>
+                </li>
+                <li>
+                  <a href="/pages/active-directory-lab.html">
+                    Active Directory
+                  </a>
+                </li>
+                <li>
+                  <a href="/pages/jira-lab.html">
+                    Jira Service Management
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Identity Administration</h2>
+              <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#environment">Lab Environment</a></li>
+                <li><a href="#provisioning">User Provisioning</a></li>
+                <li><a href="#groups">Security Groups</a></li>
+                <li><a href="#rbac">RBAC</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>IT Support Exercises</h2>
+              <ul>
+                <li><a href="#password-reset">Password Reset</a></li>
+                <li><a href="#password-change">Password Change</a></li>
+                <li><a href="#mfa">Multifactor Authentication</a></li>
+                <li><a href="#validation">Resolution Verification</a></li>
+                <li><a href="#ticketing">Ticket Management</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Additional Information</h2>
+              <ul>
+                <li><a href="#skills">Skills Developed</a></li>
+                <li><a href="#related-projects">Related Projects</a></li>
+              </ul>
+            </div>
+
+          </nav>
+        </details>
+      </aside>
+
+      <main class="docs-content">
+
+        <div class="docs-breadcrumb">
+          <a href="/">Home</a> /
+          <a href="/pages/homelab.html">Homelab</a> /
+          Microsoft Entra ID
+        </div>
+
+        <!-- Overview -->
+        <header id="overview" class="docs-intro">
+          <h1>Microsoft Entra ID Lab</h1>
+
+          <p class="docs-meta">
+            Ongoing project · Cloud Identity Administration
+          </p>
+
+          <p class="docs-tags">
+            Microsoft Entra ID · IAM · RBAC · MFA · IT Support
+          </p>
+
+          <p>
+            I configured a Microsoft Entra ID tenant to extend my
+            enterprise IT homelab into cloud-based identity and
+            access management (IAM). The lab focuses on employee
+            account provisioning, security group administration,
+            delegated administrative permissions, password resets,
+            and multifactor authentication.
+          </p>
+
+          <p>
+            This environment operates independently of my on-premises
+            Active Directory domain and is used alongside Jira
+            Service Management to simulate cloud identity support
+            requests and incident resolution.
+          </p>
+        </header>
+
+        <!-- Lab Environment -->
+        <section id="environment">
+          <h2>Lab Environment</h2>
+
+          <div class="docs-table-wrapper">
+            <table class="hardware-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Platform</th>
+                  <td>Microsoft Entra ID</td>
+                </tr>
+                <tr>
+                  <th scope="row">License</th>
+                  <td>Microsoft Entra ID Free</td>
+                </tr>
+                <tr>
+                  <th scope="row">Directory Type</th>
+                  <td>Cloud-only directory</td>
+                </tr>
+                <tr>
+                  <th scope="row">Administration</th>
+                  <td>Microsoft Entra admin center</td>
+                </tr>
+                <tr>
+                  <th scope="row">Delegated Role</th>
+                  <td>Helpdesk Administrator</td>
+                </tr>
+                <tr>
+                  <th scope="row">Authentication</th>
+                  <td>Password and Microsoft Authenticator</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ticket Management</th>
+                  <td>Jira Service Management</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- User Provisioning -->
+        <section id="provisioning">
+          <h2>User Provisioning</h2>
+
+          <p>
+            I created simulated employee accounts within Microsoft
+            Entra ID, configured initial credentials, assigned
+            departmental security group memberships, and verified
+            successful authentication.
+          </p>
+
+          <p>
+            Sarah Mitchell, a simulated Accounting employee,
+            was provisioned as a standard cloud user and used
+            to test password administration and authentication
+            workflows.
+          </p>
+
+          <figure class="lab-screenshot">
+            <img
+              src="../assets/entra-id/entra-iam-1.png"
+              alt="Simulated employee account in the Microsoft Entra admin center"
+              loading="lazy"
+            />
+            <figcaption>
+              Figure 1. Sarah Mitchell's cloud user account
+              in the Microsoft Entra admin center.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Security Groups -->
+        <section id="groups">
+          <h2>Security Groups</h2>
+
+          <p>
+            I created departmental security groups representing
+            the organization's Accounting, Human Resources,
+            Information Technology, and Marketing departments.
+            I assigned employee memberships and verified that
+            users belonged to their appropriate groups.
+          </p>
+
+          <pre><code>Microsoft Entra ID
+└── Departmental Security Groups
+    ├── Accounting
+    ├── HR
+    ├── IT
+    └── Marketing</code></pre>
+        </section>
+
+        <!-- RBAC -->
+        <section id="rbac">
+          <h2>Role-Based Access Control</h2>
+
+          <p>
+            To practice role-based access control (RBAC) and
+            least-privilege administration, I created a dedicated
+            help desk account named <code>helpdesk01</code>
+            and assigned it the Helpdesk Administrator role.
+          </p>
+
+          <p>
+            I authenticated using this delegated account and
+            successfully performed a password reset for a standard
+            employee without using Global Administrator privileges.
+          </p>
+
+          <div class="docs-table-wrapper">
+            <table class="hardware-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Administrative Account</th>
+                  <td>helpdesk01</td>
+                </tr>
+                <tr>
+                  <th scope="row">Assigned Role</th>
+                  <td>Helpdesk Administrator</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tested Operation</th>
+                  <td>Standard user password reset</td>
+                </tr>
+                <tr>
+                  <th scope="row">Result</th>
+                  <td>Successful</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Password Reset -->
+        <section id="password-reset">
+          <h2>IT Support Exercise: Password Reset</h2>
+
+          <div class="docs-callout">
+            <strong>Scenario</strong>
+            <p>
+              Sarah Mitchell has forgotten her Microsoft work
+              account password and submits a password reset
+              request through the Jira service desk.
+            </p>
+          </div>
+
+          <p>
+            I reviewed the request, identified the affected
+            cloud account, and authenticated using the delegated
+            Helpdesk Administrator account.
+          </p>
+
+          <ol>
+            <li>Locate the employee in the Entra admin center.</li>
+            <li>Select the administrative password reset operation.</li>
+            <li>Generate a temporary password.</li>
+            <li>Test employee authentication and password recovery.</li>
+          </ol>
+
+          <figure class="lab-screenshot">
+            <img
+              src="../assets/entra-id/entra-iam-2.png"
+              alt="Administrative password reset panel in Microsoft Entra ID"
+              loading="lazy"
+            />
+            <figcaption>
+              Figure 2. Initiating a password reset using
+              delegated administrative access.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Password Change -->
+        <section id="password-change">
+          <h2>Employee Password Change</h2>
+
+          <p>
+            Following the administrative reset, I authenticated
+            using the employee account and temporary password.
+            Microsoft required the employee to configure a new
+            password before continuing the authentication process.
+          </p>
+
+          <figure class="lab-screenshot">
+            <img
+              src="../assets/entra-id/entra-iam-3.png"
+              alt="Microsoft sign-in prompt requiring a password change"
+              loading="lazy"
+            />
+            <figcaption>
+              Figure 3. Required password change following
+              the administrative reset.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- MFA -->
+        <section id="mfa">
+          <h2>Multifactor Authentication</h2>
+
+          <p>
+            After completing the password change, I registered
+            Microsoft Authenticator as an authentication method
+            for the employee account and completed the multifactor
+            authentication (MFA) number-matching verification.
+          </p>
+
+          <h3>Authentication Challenge</h3>
+
+          <figure class="lab-screenshot">
+            <img
+              src="../assets/entra-id/entra-iam-4.png"
+              alt="Microsoft Authenticator number-matching challenge"
+              loading="lazy"
+            />
+            <figcaption>
+              Figure 4. Number-matching challenge presented
+              during Microsoft Authenticator registration.
+            </figcaption>
+          </figure>
+
+          <h3>Mobile Approval</h3>
+
+          <p>
+            I entered the displayed number into the Microsoft
+            Authenticator application and approved the
+            registration verification request.
+          </p>
+
+          <figure class="lab-screenshot mobile">
+            <img
+              src="../assets/entra-id/entra-iam-5.png"
+              alt="Microsoft Authenticator mobile number-matching approval"
+              loading="lazy"
+            />
+            <figcaption>
+              Figure 5. Approving the number-matching request
+              on the mobile device.
+            </figcaption>
+          </figure>
+
+          <h3>Registration Confirmation</h3>
+
+          <figure class="lab-screenshot">
+            <img
+              src="../assets/entra-id/entra-iam-6.png"
+              alt="Successful Microsoft Authenticator registration confirmation"
+              loading="lazy"
+            />
+            <figcaption>
+              Figure 6. Confirmation that Microsoft Authenticator
+              was successfully registered.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Verification -->
+        <section id="validation">
+          <h2>Resolution Verification</h2>
+
+          <p>
+            I successfully restored the employee's account access
+            and verified the following:
+          </p>
+
+          <ul>
+            <li>Delegated password reset completed successfully.</li>
+            <li>Temporary credentials accepted during authentication.</li>
+            <li>Required employee password change completed.</li>
+            <li>Microsoft Authenticator registration verified.</li>
+            <li>Employee account access restored.</li>
+          </ul>
+        </section>
+
+        <!-- Ticket Management -->
+        <section id="ticketing">
+          <h2>Ticket Management</h2>
+
+          <p>
+            I configured a dedicated Password Reset request type
+            in Jira Service Management to collect employee
+            information, affected accounts, departments, and
+            authentication issues.
+          </p>
+
+          <p>
+            Following the successful password reset, I prepared
+            an internal resolution note documenting the reported
+            issue, root cause, delegated administrative action,
+            authentication verification, and restored employee access.
+          </p>
+
+          <p>
+            <a href="/pages/jira-lab.html#resolution">
+              View the documented incident resolution in Jira &rarr;
+            </a>
+          </p>
+        </section>
+
+
+        <!-- Related Projects -->
+        <section id="related-projects">
+          <h2>Related Projects</h2>
+
+          <div class="docs-project">
+            <h3>
+              <a href="/pages/active-directory-lab.html">
+                Active Directory Lab
+              </a>
+            </h3>
+            <p>
+              Windows domain administration, employee provisioning,
+              Group Policy, and departmental resource permissions.
+            </p>
+          </div>
+
+          <div class="docs-project">
+            <h3>
+              <a href="/pages/jira-lab.html">
+                Jira Service Management Lab
+              </a>
+            </h3>
+            <p>
+              Service desk configuration, structured support
+              requests, employee onboarding, and incident resolution.
+            </p>
+          </div>
+
+          <p>
+            <a href="/pages/homelab.html">
+              &larr; Return to Homelab Overview
+            </a>
+          </p>
+        </section>
+
+        <footer class="docs-footer">
+          <p>© 2026 Justice Anderson</p>
+
+          <div class="docs-socials">
+            <a href="https://github.com/juicetray">GitHub</a>
+            <a href="https://www.linkedin.com/in/andersonjd01/">
+              LinkedIn
+            </a>
+            <a href="/pages/homelab.html">Homelab</a>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+
+  </body>
+</html>

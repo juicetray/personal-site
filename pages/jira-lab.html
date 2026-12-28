@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Jira Service Management Lab | Justice Anderson</title>
+
+    <meta
+      name="description"
+      content="Documentation of my Jira Service Management lab, including service desk configuration, employee onboarding, identity support, and incident resolution."
+    />
+
+    <link rel="icon" href="/assets/memoji.ico" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+
+  <body class="docs-page">
+
+    <!-- Main Navigation -->
+    <header class="docs-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/pages/homelab.html">Homelab</a></li>
+          <li><a href="/pages/projects.html">Projects</a></li>
+          <li><a href="/pages/about.html">About</a></li>
+          <li><a href="/pages/about-career.html">Career</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="docs-layout">
+
+      <!-- Documentation Sidebar -->
+      <aside class="docs-sidebar">
+        <details class="docs-menu" open>
+          <summary>Documentation</summary>
+
+          <nav aria-label="Jira Service Management documentation">
+
+            <div class="docs-nav-group">
+              <h2>Homelab</h2>
+              <ul>
+                <li>
+                  <a href="/pages/homelab.html">Homelab Overview</a>
+                </li>
+                <li>
+                  <a href="/pages/active-directory-lab.html">
+                    Active Directory
+                  </a>
+                </li>
+                <li>
+                  <a href="/pages/entra-id-lab.html">
+                    Microsoft Entra ID
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Getting Started</h2>
+              <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#objectives">Objectives</a></li>
+                <li><a href="#environment">Lab Environment</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Service Desk Configuration</h2>
+              <ul>
+                <li><a href="#project">Project Configuration</a></li>
+                <li><a href="#request-types">Request Types</a></li>
+                <li><a href="#custom-fields">Custom Fields</a></li>
+                <li><a href="#forms">Custom Forms</a></li>
+                <li><a href="#operations">Service Desk Operations</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>IT Support Exercises</h2>
+              <ul>
+                <li><a href="#password-reset">Password Reset</a></li>
+                <li><a href="#resolution">Incident Resolution</a></li>
+                <li><a href="#account-unlock">Account Unlock</a></li>
+                <li><a href="#onboarding">Employee Onboarding</a></li>
+              </ul>
+            </div>
+
+            <div class="docs-nav-group">
+              <h2>Additional Information</h2>
+              <ul>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#skills">Skills Developed</a></li>
+                <li><a href="#future-work">Future Work</a></li>
+                <li><a href="#related-projects">Related Projects</a></li>
+              </ul>
+            </div>
+
+          </nav>
+        </details>
+      </aside>
+
+      <!-- Main Documentation Content -->
+      <main class="docs-content">
+
+        <div class="docs-breadcrumb">
+          <a href="/">Home</a> /
+          <a href="/pages/homelab.html">Homelab</a> /
+          Jira Service Management
+        </div>
+
+        <!-- Overview -->
+        <header id="overview" class="docs-intro">
+          <h1>Jira Service Management Lab</h1>
+
+          <p class="docs-meta">
+            October 2026 – Present · Ongoing project
+          </p>
+
+          <p class="docs-tags">
+            Jira Service Management · ITSM · Help Desk ·
+            Incident Management · Technical Support
+          </p>
+
+          <p>
+            This project is a simulated enterprise IT service desk
+            built using Jira Service Management to develop practical
+            experience with IT service management (ITSM), ticket
+            investigation, incident resolution, and technical documentation.
+          </p>
+
+          <p>
+            The service desk supports my Active Directory and Microsoft
+            Entra ID labs. Simulated employees submit support requests
+            through a customer-facing portal, allowing me to investigate
+            issues, perform administrative actions, verify resolutions,
+            and document outcomes within Jira.
+          </p>
+        </header>
+
+        <!-- Objectives -->
+        <section id="objectives">
+          <h2>Objectives</h2>
+
+          <ul>
+            <li>Configure and administer a cloud-based IT service desk.</li>
+            <li>Create custom request types, fields, and support forms.</li>
+            <li>Practice incident and service request management.</li>
+            <li>Coordinate support workflows across identity platforms.</li>
+            <li>Verify and document technical resolutions.</li>
+          </ul>
+        </section>
+
+        <!-- Lab Environment -->
+        <section id="environment">
+          <h2>Lab Environment</h2>
+
+          <div class="docs-table-wrapper">
+            <table class="hardware-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Platform</th>
+                  <td>Jira Service Management Cloud</td>
+                </tr>
+                <tr>
+                  <th scope="row">Project Type</th>
+                  <td>IT Service Management</td>
+                </tr>
+                <tr>
+                  <th scope="row">Request Intake</th>
+                  <td>Customer-facing service portal</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ticket Management</th>
+                  <td>Agent interface and ticket queues</td>
+                </tr>
+                <tr>
+                  <th scope="row">On-Premises Identity</th>
+                  <td>Active Directory Domain Services</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cloud Identity</th>
+                  <td>Microsoft Entra ID</td>
+                </tr>
+                <tr>
+                  <th scope="row">Client Environment</th>
+                  <td>Windows 10 and browser-based services</td>
+                </tr>
+                <tr>
+                  <th scope="row">Virtualization</th>
+                  <td>Proxmox VE</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Architecture -->
+        <section id="architecture">
+          <h2>Service Desk Architecture</h2>
+
+          <p>
+            Jira serves as the central request intake and documentation
+            platform. Depending on the reported issue, administrative
+            actions are performed within Active Directory or Microsoft
+            Entra ID before the outcome is documented in Jira.
+          </p>
+
+          <div class="architecture-diagram">
+
+            <div class="architecture-node">
+              <strong>Simulated Employee</strong>
+              <small>Reports an issue or requests a service</small>
+            </div>
+
+            <div class="architecture-connector"></div>
+
+            <div class="architecture-node cloud-node">
+              <strong>Jira Service Management</strong>
+              <small>Request intake and ticket investigation</small>
+            </div>
+
+            <div class="architecture-connector"></div>
+
+            <div class="architecture-grid cloud-grid">
+
+              <div class="architecture-node">
+                <strong>Active Directory</strong>
+                <small>On-premises identity administration</small>
+                <small>Windows Server / Proxmox VE</small>
+              </div>
+
+              <div class="architecture-node cloud-node">
+                <strong>Microsoft Entra ID</strong>
+                <small>Cloud identity administration</small>
+                <small>Users / Groups / Directory roles</small>
+              </div>
+
+            </div>
+
+            <div class="architecture-connector"></div>
+
+            <div class="architecture-node">
+              <strong>Resolution Verification</strong>
+              <small>Confirm employee access and functionality</small>
+            </div>
+
+            <div class="architecture-connector"></div>
+
+            <div class="architecture-node cloud-node">
+              <strong>Ticket Documentation</strong>
+              <small>Record the resolution and complete the request</small>
+            </div>
+
+          </div>
+
+          <p class="docs-caption">
+            Logical representation of the simulated IT support workflow.
+          </p>
+
+          <div class="docs-callout">
+            <strong>Environment Scope</strong>
+            <p>
+              Jira, Active Directory, and Microsoft Entra ID operate
+              independently. Support workflows are coordinated manually
+              rather than through automated platform integrations.
+            </p>
+          </div>
+        </section>
+
+        <!-- Project Configuration -->
+        <section id="project">
+          <h2>Service Project Configuration</h2>
+
+          <p>
+            I configured an IT service project within Jira Service
+            Management, including a customer-facing support portal,
+            custom request types, required fields, employee onboarding
+            forms, and ticket queues. I tested request submission using
+            simulated employees and processed requests through the
+            agent interface.
+          </p>
+        </section>
+
+        <!-- Request Types and Customer Portal -->
+        <section id="request-types">
+          <h2>Customer Portal and Request Types</h2>
+
+          <p>
+            I organized the customer portal around common employee
+            support scenarios. Dedicated request types collect
+            information relevant to each technical issue or service
+            request.
+          </p>
+
+          <div class="docs-table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Request Type</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>IT Support</td>
+                  <td>General hardware, software, and technical assistance.</td>
+                </tr>
+                <tr>
+                  <td>Password Reset</td>
+                  <td>Restore access following forgotten passwords.</td>
+                </tr>
+                <tr>
+                  <td>Account Unlock</td>
+                  <td>Restore access to locked employee accounts.</td>
+                </tr>
+                <tr>
+                  <td>New Employee Onboarding</td>
+                  <td>Provision accounts and departmental resources.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Each request type was configured with an appropriate name,
+            description, portal group, work type, and customer-facing
+            fields.
+          </p>
+
+          <figure class="lab-screenshot">
+            <img
+              src="../assets/jira/jira-1.png"
+              alt="Jira Service Management request type configuration and customer-facing form preview"
+              loading="lazy"
+            />
+            <figcaption>
+              Figure 1. Configuring a custom request type and
+              reviewing its customer-facing form.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Custom Fields -->
+        <section id="custom-fields">
+          <h2>Custom Fields</h2>
+
+          <p>
+            I configured custom fields to collect employee information,
+            identify affected accounts, and determine which systems
+            require administrative action. Essential information was
+            marked as required before submission.
+          </p>
+
+          <h3>Password Reset Request Fields</h3>
+
+          <div class="docs-table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Input Type</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Summary</td>
+                  <td>Text</td>
+                  <td>Brief description of the issue.</td>
+                </tr>
+                <tr>
+                  <td>Employee Name</td>
+                  <td>Text</td>
+                  <td>Identify the affected employee.</td>
+                </tr>
+                <tr>
+                  <td>Account Username</td>
+                  <td>Text</td>
+                  <td>Identify the affected account.</td>
+                </tr>
+                <tr>
+                  <td>Department</td>
+                  <td>Dropdown</td>
+                  <td>Identify the employee's department.</td>
+                </tr>
+                <tr>
+                  <td>Affected System</td>
+                  <td>Dropdown</td>
+                  <td>Identify the relevant identity platform.</td>
+                </tr>
+                <tr>
+                  <td>Description</td>
+                  <td>Multiline text</td>
+                  <td>Collect additional details.</td>
+                </tr>
+                <tr>
+                  <td>Attachment</td>
+                  <td>File upload</td>
+                  <td>Provide optional supporting evidence.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Custom Forms -->
+        <section id="forms">
+          <h2>Custom Forms</h2>
+
+          <p>
+            I created a structured employee onboarding form and
+            associated it with the New Employee Onboarding request
+            type. The form collects information needed to prepare
+            employee accounts and resource access.
+          </p>
+
+          <ul>
+            <li>Employee name and department</li>
+            <li>Employment start date</li>
+            <li>Hardware and software requirements</li>
+            <li>Additional access requirements</li>
+          </ul>
+
+          <p>
+            I verified that the form was accessible through the
+            customer portal and could be used to submit onboarding
+            requests.
+          </p>
+        </section>
+
+        <!-- Service Desk Operations -->
+        <section id="operations">
+          <h2>Service Desk Operations</h2>
+
+          <p>
+            I used Jira to review incoming requests, manage ticket
+            queues, investigate reported issues, and track requests
+            through resolution. Structured forms helped collect
+            necessary information upfront, while ticket priority
+            can be determined by urgency and business impact.
+          </p>
+
+          <p>
+            Throughout the support process, I documented troubleshooting
+            steps, administrative actions, root causes, and outcomes
+            using internal ticket notes. Before resolving a request,
+            I verified that employee access or functionality had
+            been restored.
+          </p>
+        </section>
+
+        <!-- Password Reset -->
+        <section id="password-reset">
+          <h2>IT Support Exercise: Password Reset</h2>
+
+          <div class="docs-callout">
+            <strong>Scenario</strong>
+            <p>
+              Sarah Mitchell, a simulated Accounting employee,
+              has forgotten her Microsoft work account password
+              and is unable to authenticate. She requests a
+              password reset through the Jira service desk.
+            </p>
+          </div>
+
+          <h3>Request Intake</h3>
+
+          <p>
+            The employee completes the password reset form with
+            her account information, department, affected system,
+            and a description of the authentication issue.
+          </p>
+
+          <figure class="lab-screenshot">
+            <img
+              src="../assets/jira/jira-2.png"
+              alt="Completed Jira password reset request form for a simulated Accounting employee"
+              loading="lazy"
+            />
+            <figcaption>
+              Figure 2. Completed password reset request form
+              before submission through the customer portal.
+            </figcaption>
+          </figure>
+
+          <h3>Investigation and Resolution</h3>
+
+          <ol>
+            <li>Review the request and identify the affected account.</li>
+            <li>Determine that Microsoft Entra ID is the affected system.</li>
+            <li>Authenticate using the delegated help desk account.</li>
+            <li>Perform an administrative password reset.</li>
+            <li>Test authentication using the temporary password.</li>
+            <li>Complete the required employee password change.</li>
+            <li>Verify successful restoration of account access.</li>
+          </ol>
+
+          <p>
+            The reset was performed using a dedicated account assigned
+            the Helpdesk Administrator directory role, demonstrating
+            the principle of least privilege for routine support tasks.
+          </p>
+
+          <p>
+            <a href="/pages/entra-id-lab.html#password-reset">
+              View the Microsoft Entra ID password reset procedure &rarr;
+            </a>
+          </p>
+        </section>
+
+        <!-- Incident Resolution -->
+        <section id="resolution">
+          <h2>Incident Resolution and Documentation</h2>
+
+          <p>
+            After successfully restoring the employee's account access,
+            I prepared an internal resolution note documenting the
+            reported issue, root cause, administrative actions, and
+            authentication verification.
+          </p>
+
+          <figure class="lab-screenshot">
+            <img
+              src="../assets/jira/jira-3.png"
+              alt="Jira resolution dialog documenting a successful Microsoft Entra ID password reset"
+              loading="lazy"
+            />
+            <figcaption>
+              Figure 3. Internal resolution documentation following
+              the password reset and successful authentication test.
+              The resolution is set to Done before submission.
+            </figcaption>
+          </figure>
+
+          <h3>Outcome</h3>
+
+          <p>
+            The employee successfully regained access to her Microsoft
+            work account. The password reset and verification results
+            were documented in Jira, demonstrating the support workflow
+            from structured request intake through technical resolution
+            and preparation of the ticket closure.
+          </p>
+        </section>
+
+        <!-- Account Unlock -->
+        <section id="account-unlock">
+          <h2>IT Support Exercise: Account Unlock</h2>
+
+          <div class="docs-callout">
+            <strong>Scenario</strong>
+            <p>
+              A simulated employee is unable to access their Windows
+              domain account after exceeding the permitted number
+              of failed authentication attempts.
+            </p>
+          </div>
+
+          <h3>Support Procedure</h3>
+
+          <ol>
+            <li>Review the reported account access issue.</li>
+            <li>Locate the employee account in Active Directory.</li>
+            <li>Verify the account's lockout status.</li>
+            <li>Perform an administrative account unlock.</li>
+            <li>Test authentication from the Windows workstation.</li>
+            <li>Document the administrative action and outcome.</li>
+          </ol>
+
+          <p>
+            The account unlock exercise was successfully tested
+            within Active Directory, and employee authentication
+            was restored.
+          </p>
+
+          <p>
+            <a href="/pages/active-directory-lab.html#account-unlock">
+              View the Active Directory account unlock procedure &rarr;
+            </a>
+          </p>
+        </section>
+
+        <!-- Employee Onboarding -->
+        <section id="onboarding">
+          <h2>IT Support Exercise: Employee Onboarding</h2>
+
+          <div class="docs-callout">
+            <strong>Scenario</strong>
+            <p>
+              Sarah Mitchell is joining the Accounting department
+              as an Accounting Associate and requires a Windows
+              domain account and access to departmental resources.
+            </p>
+          </div>
+
+          <p>
+            I reviewed the employee onboarding request and completed
+            the necessary provisioning tasks within Active Directory.
+            Each task was verified before documenting the completed
+            onboarding request in Jira.
+          </p>
+
+          <h3>Provisioning Checklist</h3>
+
+          <div class="docs-table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Validation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Review onboarding request</td>
+                  <td>Employee requirements identified</td>
+                </tr>
+                <tr>
+                  <td>Domain account creation</td>
+                  <td>Account provisioned</td>
+                </tr>
+                <tr>
+                  <td>Organizational unit assignment</td>
+                  <td>Accounting department</td>
+                </tr>
+                <tr>
+                  <td>Security group membership</td>
+                  <td>Departmental group assigned</td>
+                </tr>
+                <tr>
+                  <td>Temporary password</td>
+                  <td>Password change required</td>
+                </tr>
+                <tr>
+                  <td>Workstation authentication</td>
+                  <td>Successful sign-in</td>
+                </tr>
+                <tr>
+                  <td>Departmental folder access</td>
+                  <td>Access verified</td>
+                </tr>
+                <tr>
+                  <td>File permissions</td>
+                  <td>Creation, modification, and deletion tested</td>
+                </tr>
+                <tr>
+                  <td>Ticket documentation</td>
+                  <td>Onboarding resolution recorded</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Outcome</h3>
+
+          <p>
+            The employee was successfully provisioned within Active
+            Directory. Workstation authentication, security group
+            membership, and departmental shared folder access were
+            verified, and the onboarding request was completed.
+          </p>
+
+          <p>
+            <a href="/pages/active-directory-lab.html#onboarding">
+              View the Active Directory onboarding procedure &rarr;
+            </a>
+          </p>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting">
+          <h2>Troubleshooting</h2>
+
+          <p>
+            During service desk configuration and testing, I
+            encountered several issues involving request forms,
+            custom fields, and ticket visibility.
+          </p>
+
+          <h3 id="missing-forms">Missing Request Forms</h3>
+
+          <p>
+            The employee onboarding form did not initially appear
+            in the customer portal. I reviewed the form associations
+            and portal configuration, associated the form with the
+            appropriate request type, and verified that employees
+            could access it.
+          </p>
+
+          <h3 id="dropdown-fields">Missing Dropdown Options</h3>
+
+          <p>
+            Custom dropdown fields initially displayed no selectable
+            values. I reviewed the custom field configuration,
+            configured the required options, and verified that
+            employees could select their department and affected
+            system when submitting requests.
+          </p>
+
+          <h3 id="ticket-visibility">Ticket Visibility</h3>
+
+          <p>
+            Submitted employee requests did not initially appear
+            in the expected service desk view. I reviewed the
+            queue configuration and corrected the relevant settings,
+            allowing submitted requests to be located and processed
+            through the agent interface.
+          </p>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+          <h2>Skills Developed</h2>
+
+          <div class="docs-skills-grid">
+
+            <div>
+              <h3>IT Service Management</h3>
+              <ul>
+                <li>Jira Service Management administration</li>
+                <li>Customer portal configuration</li>
+                <li>Custom request types, fields, and forms</li>
+                <li>Ticket lifecycle and queue management</li>
+                <li>Incident and service request handling</li>
+                <li>Technical incident documentation</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3>Technical Support</h3>
+              <ul>
+                <li>Password resets and account unlocks</li>
+                <li>Employee onboarding and provisioning</li>
+                <li>On-premises and cloud identity administration</li>
+                <li>Least-privilege administration</li>
+                <li>Structured troubleshooting</li>
+                <li>Resolution verification</li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Future Work -->
+        <section id="future-work">
+          <h2>Future Work</h2>
+
+          <p>
+            Future improvements include configuring service-level
+            agreements (SLAs), automated ticket assignment,
+            escalation workflows, employee offboarding procedures,
+            a self-service knowledge base, and service desk reporting.
+          </p>
+        </section>
+
+        <!-- Related Projects -->
+        <section id="related-projects">
+          <h2>Related Projects</h2>
+
+          <div class="docs-project">
+            <h3>
+              <a href="/pages/active-directory-lab.html">
+                Active Directory Lab
+              </a>
+            </h3>
+
+            <p>
+              Windows domain administration, employee provisioning,
+              password resets, account unlocks, Group Policy,
+              and departmental resource permissions.
+            </p>
+          </div>
+
+          <div class="docs-project">
+            <h3>
+              <a href="/pages/entra-id-lab.html">
+                Microsoft Entra ID Lab
+              </a>
+            </h3>
+
+            <p>
+              Cloud identity administration, security groups,
+              role-based access control, delegated password resets,
+              and multifactor authentication.
+            </p>
+          </div>
+
+          <div class="docs-project">
+            <h3>osTicket Lab</h3>
+
+            <p>
+              Self-hosted help desk deployment using Docker,
+              MariaDB, departmental organization, and simulated
+              employee support requests.
+            </p>
+          </div>
+
+          <p>
+            <a href="/pages/homelab.html">
+              &larr; Return to Homelab Overview
+            </a>
+          </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="docs-footer">
+          <p>© 2026 Justice Anderson</p>
+
+          <div class="docs-socials">
+            <a href="https://github.com/juicetray">GitHub</a>
+
+            <a href="https://www.linkedin.com/in/andersonjd01/">
+              LinkedIn
+            </a>
+
+            <a href="/pages/homelab.html">Homelab</a>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+
+  </body>
+</html>
